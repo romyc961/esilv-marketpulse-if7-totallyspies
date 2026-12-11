@@ -4,7 +4,7 @@
 
 ## Équipe
 
-Romy, Sakti, Emma et Fatima. Romy a créé le [dépôt GitHub](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies). L’équipe doit désigner son référent et attribuer les rôles par ticket. L’intervenant doit valider l’univers financier avant le développement.
+Romy, Sakti, Emma et Fatima. 
 
 ## Question financière
 
