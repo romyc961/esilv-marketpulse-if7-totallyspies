@@ -9,6 +9,7 @@ import plotly.graph_objects as go
 from dash import Dash, Input, Output, dcc, html
 from main import build_market_snapshot
 
+LOGGER = logging.getLogger(__name__)
 NAMES = {"SP500": "S&P 500", "JPM": "JPMorgan Chase (JPM)", "ETN": "Eaton (ETN)"}
 COLORS = {"SP500": "#475569", "JPM": "#1d4ed8", "ETN": "#047857"}
 
@@ -85,7 +86,7 @@ def create_app(snapshot_loader=build_market_snapshot):
         try:
             snapshot = load_snapshot()
         except Exception:
-            logging.exception("Yahoo Finance snapshot unavailable")
+            LOGGER.exception("Yahoo Finance snapshot unavailable")
             return go.Figure(), [], "Données indisponibles. Réessayez dans un instant."
 
         try:
@@ -99,7 +100,10 @@ def create_app(snapshot_loader=build_market_snapshot):
         for ticker, values in curves.items():
             name = NAMES[ticker]
             figure.add_scatter(
-                x=dates, y=values, name=name, mode="lines",
+                x=dates,
+                y=values,
+                name=name,
+                mode="lines",
                 line={"color": COLORS[ticker]},
             )
             performance = returns[ticker]
@@ -109,8 +113,16 @@ def create_app(snapshot_loader=build_market_snapshot):
                 details = f"{gap:+.2f} points face au S&P 500"
             cards.append(
                 html.Div(
-                    [html.Strong(name), html.H2(f"{performance:+.2f} %"), html.Small(details)],
-                    style={"background": "#eff6ff", "padding": "14px", "borderRadius": "10px"},
+                    [
+                        html.Strong(name),
+                        html.H2(f"{performance:+.2f} %"),
+                        html.Small(details),
+                    ],
+                    style={
+                        "background": "#eff6ff",
+                        "padding": "14px",
+                        "borderRadius": "10px",
+                    },
                 )
             )
         figure.update_layout(
@@ -120,7 +132,11 @@ def create_app(snapshot_loader=build_market_snapshot):
             hovermode="x unified",
             legend={"orientation": "h", "y": 1.1},
         )
-        return figure, cards, f"Du {dates[0]} au {dates[-1]} · {len(dates)} séances communes"
+        return (
+            figure,
+            cards,
+            f"Du {dates[0]} au {dates[-1]} · {len(dates)} séances communes",
+        )
 
     # Keep one snapshot per server run so changing the period avoids another request.
     load_snapshot = lru_cache(maxsize=1)(snapshot_loader)
