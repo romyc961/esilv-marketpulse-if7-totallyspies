@@ -1,15 +1,13 @@
-
 import unittest
 from datetime import datetime
 
-from src.providers.yahoo_provider import (
+from data.yahoo_provider import (
     YAHOO_SYMBOLS,
     fetch_yahoo_prices,
 )
 
 
 class TestYahooProvider(unittest.TestCase):
-
     def test_three_financial_series(self):
         expected_tickers = ["SP500", "JPM", "ETN"]
 
@@ -20,7 +18,6 @@ class TestYahooProvider(unittest.TestCase):
 
         for ticker, symbol in YAHOO_SYMBOLS.items():
             with self.subTest(ticker=ticker):
-
                 rows = fetch_yahoo_prices(
                     symbol,
                     ticker,
