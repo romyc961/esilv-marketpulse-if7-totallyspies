@@ -18,7 +18,8 @@ def fetch_yahoo_prices(
         interval=interval,
         auto_adjust=False,
     )
-
+    # A session with a missing value is dropped, never filled in.
+    history = history.dropna()
     if history.empty:
         raise ValueError(f"No Yahoo Finance data returned for {symbol}")
 
