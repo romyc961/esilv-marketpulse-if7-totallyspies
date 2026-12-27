@@ -7,6 +7,7 @@ from math import isfinite
 
 import plotly.graph_objects as go
 from dash import Dash, Input, Output, dcc, html
+
 from main import build_market_snapshot
 
 LOGGER = logging.getLogger(__name__)

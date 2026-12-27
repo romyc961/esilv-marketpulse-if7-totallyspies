@@ -2,3 +2,4 @@ yfinance
 pytest
 dash>=3,<5
 plotly
+ruff==0.17.8

@@ -4,7 +4,7 @@ from analytics.metrics import (
     calculate_period_return,
     calculate_relative_performance,
 )
-from providers.yahoo_provider import YAHOO_SYMBOLS, fetch_yahoo_prices
+from data.yahoo_provider import YAHOO_SYMBOLS, fetch_yahoo_prices
 
 BENCHMARK = "SP500"
 INSTRUMENTS = ("JPM", "ETN")
