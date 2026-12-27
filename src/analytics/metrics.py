@@ -30,3 +30,13 @@ def calculate_relative_performance(instrument_rows, benchmark_rows):
     return calculate_period_return(instrument_rows) - calculate_period_return(
         benchmark_rows
     )
+
+
+def calculate_daily_returns(rows):
+    """Return between consecutive observations, in percent."""
+    returns = []
+    for i in range(1, len(rows)):
+        previous = rows[i - 1]["close"]
+        current = rows[i]["close"]
+        returns.append((current / previous - 1) * 100)
+    return returns

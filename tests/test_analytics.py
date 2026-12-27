@@ -69,3 +69,16 @@ def test_snapshot_needs_two_common_dates():
     }
     with pytest.raises(ValueError):
         build_snapshot_from_series(series)
+
+
+def test_daily_returns_and_excluded_dates():
+    series = {
+        "SP500": make_rows("SP500", [100.0, 110.0, 99.0]),
+        "JPM": make_rows("JPM", [50.0, 55.0, 55.0]),
+        "ETN": make_rows("ETN", [200.0, 210.0], start_day=2),
+    }
+
+    snapshot = build_snapshot_from_series(series)
+
+    assert snapshot["excluded_dates"] == ["2026-09-01"]
+    assert snapshot["series"]["SP500"]["daily_returns_pct"] == pytest.approx([-10.0])
