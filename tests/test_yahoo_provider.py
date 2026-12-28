@@ -1,59 +1,52 @@
-import unittest
-from datetime import datetime
+"""Tests hors ligne : Yahoo Finance est remplacé par un faux objet."""
 
-from data.yahoo_provider import (
-    YAHOO_SYMBOLS,
-    fetch_yahoo_prices,
-)
+import pandas as pd
+import pytest
 
-
-class TestYahooProvider(unittest.TestCase):
-    def test_three_financial_series(self):
-        expected_tickers = ["SP500", "JPM", "ETN"]
-
-        self.assertEqual(
-            list(YAHOO_SYMBOLS.keys()),
-            expected_tickers,
-        )
-
-        for ticker, symbol in YAHOO_SYMBOLS.items():
-            with self.subTest(ticker=ticker):
-                rows = fetch_yahoo_prices(
-                    symbol,
-                    ticker,
-                    period="1y",
-                    interval="1d",
-                )
-
-                self.assertGreater(len(rows), 0)
-
-                for row in rows:
-                    self.assertEqual(
-                        set(row.keys()),
-                        {
-                            "date",
-                            "ticker",
-                            "open",
-                            "high",
-                            "low",
-                            "close",
-                            "volume",
-                        },
-                    )
-
-                    self.assertEqual(row["ticker"], ticker)
-
-                    datetime.strptime(
-                        row["date"],
-                        "%Y-%m-%d",
-                    )
-
-                    self.assertIsInstance(row["open"], float)
-                    self.assertIsInstance(row["high"], float)
-                    self.assertIsInstance(row["low"], float)
-                    self.assertIsInstance(row["close"], float)
-                    self.assertIsInstance(row["volume"], int)
+from data import yahoo_provider
 
 
-if __name__ == "__main__":
-    unittest.main()
+def use_fake_history(monkeypatch, history):
+    class FakeTicker:
+        def __init__(self, symbol):
+            pass
+
+        def history(self, **kwargs):
+            return history
+
+    monkeypatch.setattr(yahoo_provider.yf, "Ticker", FakeTicker)
+
+
+def test_rows_are_normalized_and_missing_values_dropped(monkeypatch):
+    history = pd.DataFrame(
+        {
+            "Open": [1, 1],
+            "High": [2, 2],
+            "Low": [0.5, 0.5],
+            "Close": [1.5, None],
+            "Volume": [10, 10],
+        },
+        index=pd.to_datetime(["2026-09-01", "2026-09-02"]),
+    )
+    use_fake_history(monkeypatch, history)
+
+    rows = yahoo_provider.fetch_yahoo_prices("^GSPC", "SP500")
+
+    assert rows == [
+        {
+            "date": "2026-09-01",
+            "ticker": "SP500",
+            "open": 1.0,
+            "high": 2.0,
+            "low": 0.5,
+            "close": 1.5,
+            "volume": 10,
+        }
+    ]
+
+
+def test_empty_history_raises(monkeypatch):
+    use_fake_history(monkeypatch, pd.DataFrame())
+
+    with pytest.raises(ValueError):
+        yahoo_provider.fetch_yahoo_prices("JPM", "JPM")
