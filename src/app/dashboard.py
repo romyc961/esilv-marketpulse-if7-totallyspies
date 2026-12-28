@@ -108,6 +108,7 @@ def create_app(snapshot_loader=build_market_snapshot):
                 line={"color": COLORS[ticker]},
             )
             performance = returns[ticker]
+            last_daily = (values[-1] / values[-2] - 1) * 100
             details = "Indice de référence"
             if ticker != benchmark:
                 gap = performance - returns[benchmark]
@@ -118,6 +119,7 @@ def create_app(snapshot_loader=build_market_snapshot):
                         html.Strong(name),
                         html.H2(f"{performance:+.2f} %"),
                         html.Small(details),
+                        html.P(f"Dernier rendement quotidien : {last_daily:+.2f} %"),
                     ],
                     style={
                         "background": "#eff6ff",
@@ -133,11 +135,12 @@ def create_app(snapshot_loader=build_market_snapshot):
             hovermode="x unified",
             legend={"orientation": "h", "y": 1.1},
         )
-        return (
-            figure,
-            cards,
-            f"Du {dates[0]} au {dates[-1]} · {len(dates)} séances communes",
+        excluded = len(snapshot.get("excluded_dates", []))
+        status = (
+            f"Du {dates[0]} au {dates[-1]} · {len(dates)} séances communes"
+            f" · {excluded} date(s) exclue(s)"
         )
+        return figure, cards, status
 
     # Keep one snapshot per server run so changing the period avoids another request.
     load_snapshot = lru_cache(maxsize=1)(snapshot_loader)
