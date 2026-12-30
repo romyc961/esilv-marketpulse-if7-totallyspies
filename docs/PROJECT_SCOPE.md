@@ -33,15 +33,15 @@ Afficher les trois courbes sur un graphique, la performance cumulée de chaque s
 
 | Tâche | Développeur | Reviewer | Issue | PR |
 | --- | --- | --- | --- | --- |
-| Acquisition des données | Emma | Sakti | — | [#1](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/pull/1) |
+| Acquisition des données | Emma | Sakti | Aucune Issue associée | [#1](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/pull/1) |
 | Indicateurs financiers | Fatima | Emma (#3), Sakti (#10) | [#2](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/issues/2), [#9](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/issues/9) | [#3](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/pull/3), [#10](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/pull/10) |
 | Dashboard Dash | Romy (#5), Fatima (#12) | Sakti (#5), Romy (#12) | [#6](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/issues/6), [#11](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/issues/11) | [#5](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/pull/5), [#12](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/pull/12) |
 | Structure du projet | Sakti | Fatima | [#7](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/issues/7) | [#8](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/pull/8) |
 | Tests hors ligne et CI | Sakti | Emma | [#15](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/issues/15) | [#13](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/pull/13) |
-| Documentation | Sakti |  | [#16](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/issues/16) | [#14](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/pull/14) |
+| Documentation | Sakti | Fatima | [#16](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/issues/16) | [#14](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/pull/14) |
 | Fichier .gitignore | Fatima | Romy | — | [#4](https://github.com/romyc961/esilv-marketpulse-if7-totallyspies/pull/4) |
 
-Les critères d'acceptation de chaque tâche sont décrits dans l'Issue correspondante.
+Les Issues liées décrivent les critères d’acceptation des tâches correspondantes.
 
 ## Architecture et vérification
 
